@@ -1,0 +1,56 @@
+def soma(a, b):
+    return a + b
+
+def subtracao(a, b):
+    return a - b
+
+def multiplicacao(a, b):
+    return a * b
+
+def divisao(a, b):
+    if b == 0:
+        print("Não é possível dividir por zero. Tente novamente.")
+        return None
+    return a / b
+
+def calculadora():
+    while True:
+        print("\n--- MENU ---")
+        print("1 - Soma")
+        print("2 - Subtração")
+        print("3 - Multiplicação")
+        print("4 - Divisão")
+        print("5 - Sair")
+
+        opcao = input("Escolha uma opção: ")
+
+        if opcao == "5":
+            print("Programa encerrado.")
+            break
+
+        if opcao not in ["1", "2", "3", "4"]:
+            print("Opção inválida. Escolha novamente.")
+            continue
+
+        try:
+            num1 = float(input("Digite o primeiro número: "))
+            num2 = float(input("Digite o segundo número: "))
+        except ValueError:
+            print("Entrada inválida. Digite apenas números.")
+            continue
+
+        if opcao == "1":
+            resultado = soma(num1, num2)
+            print("Resultado da soma:", resultado)
+        elif opcao == "2":
+            resultado = subtracao(num1, num2)
+            print("Resultado da subtração:", resultado)
+        elif opcao == "3":
+            resultado = multiplicacao(num1, num2)
+            print("Resultado da multiplicação:", resultado)
+        elif opcao == "4":
+            resultado = divisao(num1, num2)
+            if resultado is not None:
+                print("Resultado da divisão:", resultado)
+
+calculadora()
